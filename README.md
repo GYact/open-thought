@@ -17,6 +17,8 @@ Publish what you think as data that people and AI can read and quote correctly: 
    ```
 4. Import the repository on Vercel. No settings are needed. / Vercel に取り込む (設定は要らない)。
 
+   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGYact%2Fopen-thought)
+
 Your site then serves `/` (a readable page), `/thought.json`, `/thought.md`, `/llms.txt`, `/.well-known/open-thought.json` and `/mcp`.
 
 ### Writing `thought.md`
