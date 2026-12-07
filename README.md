@@ -7,6 +7,21 @@ Publish what you think as data that people and AI can read and quote correctly: 
 - Spec / 仕様: [spec/](spec/)
 - First site / 最初の公開例: [gyact-tech.com/thought](https://www.gyact-tech.com/thought) (MCP: `https://www.gyact-tech.com/mcp`)
 
+## Start with three lines / まず 3 行から
+
+Pick one thing you think. Write the most painful objection to it, and your reply. Post the three lines with **#OpenThought**.
+
+考えを 1 つ選び、いちばん痛い反論と、それへの自分の応答を書いて、**#OpenThought** を付けて投稿する。
+
+```
+考え：
+いちばん痛い反論：
+それへの応答：
+#OpenThought
+```
+
+The three lines map to one claim in `thought.md` (`statement`, an `objection` with `responds_to`, and its `response`). When you have a few, publish them below.
+
 ## Publish yours / 公開する
 
 1. Use this repository as a template (GitHub: **Use this template**). / この repo をテンプレートとして複製する。
