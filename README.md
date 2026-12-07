@@ -47,7 +47,7 @@ claude mcp add --transport http thought https://<your-site>/mcp
 
 ### Be found with everyone else
 
-Add your `/.well-known/open-thought.json` to [Open Thought Hub](https://github.com/GYact/open-thought-hub) by pull request. The hub is one MCP server that searches and compares everyone registered, so people who add it once can find your positions next to others.
+Add your `/.well-known/open-thought.json` to [Open Thought Hub](https://github.com/GYact/open-thought-hub) by pull request. To read everyone at once: `claude mcp add --transport http open-thought https://openthought.gyact-tech.com/mcp`. The hub is one MCP server that searches and compares everyone registered, so people who add it once can find your positions next to others.
 
 公開したら [Open Thought Hub](https://github.com/GYact/open-thought-hub) の `sites.json` に自分の発見口を足すと、ハブ 1 本を足した人の AI から、ほかの人と並べて引かれるようになります。
 
