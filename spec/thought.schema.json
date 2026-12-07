@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GYact/open-thought/blob/main/spec/thought.schema.json",
+  "title": "Open Thought 1.0",
+  "type": "object",
+  "required": [
+    "openThought",
+    "url",
+    "title",
+    "author",
+    "claims"
+  ],
+  "properties": {
+    "openThought": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "spec": {
+      "type": "string",
+      "format": "uri"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "mcp": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "$ref": "#/$defs/localized"
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "name",
+        "url"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated": {
+      "$ref": "#/$defs/dateOrNull"
+    },
+    "page": {
+      "type": "string",
+      "format": "uri"
+    },
+    "types": {
+      "type": "object"
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "doi": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "repository": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "dateOrNull": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "url",
+            "quote"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "url",
+                "essay"
+              ]
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^https://"
+                  }
+                }
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 8
+            },
+            "quoteLang": {
+              "type": "string"
+            },
+            "responseQuote": {
+              "type": "string",
+              "minLength": 8
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "approved"
+          ],
+          "properties": {
+            "kind": {
+              "const": "approved"
+            },
+            "approved": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "status",
+        "statement",
+        "source",
+        "objections",
+        "related",
+        "url",
+        "history",
+        "retired"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "position",
+            "principle",
+            "observation",
+            "hypothesis",
+            "question",
+            "objection"
+          ]
+        },
+        "status": {
+          "enum": [
+            "held",
+            "exploring",
+            "answered",
+            "open",
+            "retired"
+          ]
+        },
+        "statement": {
+          "$ref": "#/$defs/localized"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "respondsTo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/localized"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "since": {
+          "$ref": "#/$defs/dateOrNull"
+        },
+        "updated": {
+          "$ref": "#/$defs/dateOrNull"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "statement",
+              "until",
+              "reason"
+            ],
+            "properties": {
+              "statement": {
+                "$ref": "#/$defs/localized"
+              },
+              "until": {
+                "$ref": "#/$defs/date"
+              },
+              "reason": {
+                "$ref": "#/$defs/localized"
+              }
+            }
+          }
+        },
+        "retired": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "on",
+                "reason"
+              ],
+              "properties": {
+                "on": {
+                  "$ref": "#/$defs/date"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "replacedBy": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/id"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "objection"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "respondsTo",
+          "response"
+        ]
+      }
+    }
+  }
+}
