@@ -11,6 +11,7 @@ Publish what you think as data that people and AI can read and quote correctly: 
 
 1. Use this repository as a template (GitHub: **Use this template**). / この repo をテンプレートとして複製する。
 2. Rewrite `thought.md`. It holds 6 real claims by Yukito Go as an example; replace them with yours. / `thought.md` を書き換える (見本の 6 件は郷由稀斗の実際の命題なので、全部あなたのものに置き換える)。
+   The build runs on localhost with the example, but refuses to deploy anywhere else until the example is replaced, so nobody publishes his thought under another address. / 見本のままでも手元では動くが、ほかの場所へのデプロイは書き換えるまで止まる (本人以外の場所に本人の思想が載らないように)。
 3. Check that every quote appears in its source / 引用が出典にそのままあるか確かめる:
    ```sh
    npm run check

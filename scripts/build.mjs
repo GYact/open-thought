@@ -230,10 +230,35 @@ h1{font-size:1.9rem;line-height:1.3}ul{list-style:none;padding:0}li{padding:1.1r
 <ul>${rows}</ul></body></html>`;
 }
 
+// 見本 (郷由稀斗の命題) のまま別のサイトに出すと、本人でない場所に本人の思想が載る。
+// localhost の手元では動かし、それ以外のホストへのビルドは見本を書き換えるまで止める
+const EXAMPLE_HOST = "gyact-tech.com";
+const onHost = (url, host) => {
+  try {
+    const h = new URL(url).hostname;
+    return h === host || h.endsWith(`.${host}`);
+  } catch {
+    return false;
+  }
+};
+export function exampleProblems(parsed, site) {
+  if (onHost(site, EXAMPLE_HOST) || (!process.env.VERCEL && /^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(site))) return [];
+  const problems = [];
+  if (onHost(parsed.meta?.url, EXAMPLE_HOST)) {
+    problems.push("thought.md の front matter が見本 (郷由稀斗) のまま。name・url・title をあなたのものに書き換えてください / The front matter is still the example (Yukito Go). Replace name, url and title with yours.");
+  }
+  const borrowed = (parsed.claims ?? []).filter((c) => onHost(c.source, EXAMPLE_HOST)).map((c) => c.id);
+  if (borrowed.length) {
+    problems.push(`見本の命題 (gyact-tech.com が出典) が残っている: ${borrowed.join(", ")}。あなた自身の命題に置き換えてください / Example claims sourced from gyact-tech.com are still here: replace them with your own.`);
+  }
+  return problems;
+}
+
 async function main() {
   const site = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, "");
   const parsed = parse(fs.readFileSync(path.join(ROOT, "thought.md"), "utf8").replace(/\r\n/g, "\n"));
   const { dataset, problems } = parsed.claims ? buildDataset(parsed, site) : { problems: parsed.problems };
+  problems.push(...exampleProblems(parsed, site));
   if (dataset && process.argv.includes("--verify-quotes")) problems.push(...(await verifyQuotes(dataset)));
   if (problems.length) {
     console.error(`[open-thought] ${problems.length} problem(s):\n- ${problems.join("\n- ")}`);
